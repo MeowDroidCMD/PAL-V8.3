@@ -1309,5 +1309,3 @@ function refreshUI() {
     renderCharts();
 
 }
-console.log("CALLING INIT MANUALLY");
-init();

@@ -13,6 +13,10 @@ content="width=device-width, initial-scale=1.0">
 
 <link rel="stylesheet" href="style.css">
 
+    <link
+        rel="stylesheet"
+        href="loading.css">
+
 </head>
 
 <body class="login-page">
@@ -34,44 +38,61 @@ content="width=device-width, initial-scale=1.0">
 
         <form id="loginForm">
 
-            <div class="input-group">
+    <div class="input-group">
 
-                <label>
-                    Teradyne Email
-                </label>
+        <label>
+            Teradyne Email
+        </label>
 
-                <input
-                    type="email"
-                    id="terEmail"
-                    placeholder="name@teradyne.com"
-                    required>
+        <div class="input-wrapper">
 
-            </div>
+            <span class="input-icon">
+                @
+            </span>
 
-            <div class="input-group">
+            <input
+                type="email"
+                id="terEmail"
+                placeholder="name@teradyne.com"
+                required>
 
-                <label>
-                    Teradyne ID Number
-                </label>
+        </div>
 
-                <input
-                    type="text"
-                    id="terIdNo"
-                    placeholder="809XXX"
-                    required>
+    </div>
 
-            </div>
+    <div class="input-group">
 
-            <button
-                type="submit"
-                class="login-btn">
+        <label>
+            Teradyne ID Number
+        </label>
 
-                Login to PAL V8.3
+        <div class="input-wrapper">
 
-            </button>
+            <span class="input-icon">
+                #
+            </span>
 
-            <p id="loginMessage"></p>
+            <input
+                type="text"
+                id="terIdNo"
+                placeholder="809273"
+                required>
 
+        </div>
+
+    </div>
+
+    <button
+        type="submit"
+        class="login-btn">
+
+        Enter PAL V8.3
+
+    </button>
+
+</form>
+
+<p id="loginMessage"></p>
         </form>
 
         <div class="security-note">

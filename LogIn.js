@@ -78,6 +78,7 @@ console.log("LOGIN CLICKED");
         "loggedInUser",
 
         JSON.stringify({
+            
 
             email:
                 employee.email,
@@ -94,15 +95,19 @@ console.log("LOGIN CLICKED");
     );
 
     document.getElementById(
-        "loadingScreen"
-    ).style.display = "flex";
+    "loadingScreen"
+).style.display = "flex";
+
+console.log(
+    "Loading screen shown"
+);
 
     setTimeout(() => {
 
         window.location.href =
             "homepage.html";
 
-    }, 1500);
+    }, 2500);
 }
 
 document
