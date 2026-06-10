@@ -105,7 +105,7 @@ console.log(
     setTimeout(() => {
 
         window.location.href =
-            "homepage.html";
+            "index.html";
 
     }, 2500);
 }
