@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>PAL V8.3 Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <img
+            src="images/teradyne.png"
+            alt="Teradyne Logo"
+            class="logo">
+
+        <h1>PAL V8.3</h1>
+
+        <p class="subtitle">
+            Personal Attendance & Logging System
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>
+                    Teradyne Email
+                </label>
+
+                <input
+                    type="email"
+                    id="terEmail"
+                    placeholder="name@teradyne.com"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Teradyne ID Number
+                </label>
+
+                <input
+                    type="text"
+                    id="terIdNo"
+                    placeholder="809XXX"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                Login to PAL V8.3
+
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <div class="security-note">
+
+            ✓ Teradyne Employee Verification Required
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="loadingScreen">
+
+    <div class="loading-box">
+
+        <img
+            src="images/teradyne.png"
+            alt="Logo"
+            class="loading-logo">
+
+        <h2>
+            Loading PAL V8.3...
+        </h2>
+
+        <div class="loader"></div>
+
+    </div>
+
+</div>
+
+<script src="employees.js"></script>
+<script src="login.js"></script>
+
+</body>
+
+</html>

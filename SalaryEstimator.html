@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAL V8.3 | Salary Estimator</title>
+
+    <link rel="stylesheet" href="SalaryEstimator.css">
+</head>
+
+<body>
+
+<header>
+    <h1>PAL V8.3 Salary Estimator</h1>
+
+    <div class="nav-buttons">
+        <button onclick="window.location.href='homepage.html'">
+            Attendance
+        </button>
+    </div>
+</header>
+
+<main>
+
+<section>
+
+    <h2>
+        Logged In Employee
+    </h2>
+
+    <p id="employeeInfo">
+        Loading...
+    </p>
+
+</section>
+
+    <!-- PAYROLL PERIOD -->
+    <section>
+        <h2>Payroll Period</h2>
+
+        <label>Period Type</label>
+
+        <select id="periodType">
+            <option value="month">Calendar Month</option>
+            <option value="cutoff1">1st Cut-Off (1–15)</option>
+            <option value="cutoff2">2nd Cut-Off (16–End)</option>
+        </select>
+    </section>
+
+    <!-- SALARY MODE -->
+    <section>
+        <h2>Salary Mode</h2>
+
+        <label>
+            <input type="radio"
+                   name="salaryMode"
+                   value="daily"
+                   checked>
+            Daily Rate
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="salaryMode"
+                   value="monthly">
+            Monthly Salary
+        </label>
+    </section>
+
+    <!-- AUTOMATIC MODE -->
+    <section>
+        <h2>Data Source</h2>
+
+        <label>
+            <input type="checkbox"
+                   id="useLogs"
+                   checked>
+
+            Use PAL Attendance Logs
+        </label>
+
+        <p class="note">
+            When enabled, PAL automatically calculates
+            Days Rendered and Overtime from your logs.
+        </p>
+    </section>
+
+    <!-- SALARY SETTINGS -->
+    <section>
+        <h2>Salary Settings</h2>
+
+        <label>Daily Rate</label>
+        <input type="number"
+               id="dailyRate"
+               placeholder="₱ 0.00">
+
+        <label>Monthly Salary</label>
+        <input type="number"
+               id="monthlySalary"
+               placeholder="₱ 0.00">
+
+        <label>Working Days Per Month</label>
+        <input type="number"
+               id="workingDays"
+               value="22">
+
+        <label>Hours Per Day</label>
+        <input type="number"
+               id="hoursPerDay"
+               value="8">
+
+        <label>OT Currency</label>
+<select id="otCurrency">
+    <option value="₱">PHP (₱)</option>
+    <option value="$">USD ($)</option>
+    <option value="€">EUR (€)</option>
+    <option value="£">GBP (£)</option>
+</select>
+
+<label>OT Rate Per Hour</label>
+<input type="number"
+       id="otRate"
+       value="84.30"
+       step="0.01">
+    </section>
+
+    <!-- ATTENDANCE DATA -->
+    <section>
+        <h2>Attendance Data</h2>
+
+        <label>Days Rendered</label>
+        <input type="number"
+               id="daysRendered"
+               value="0">
+
+        <label>Overtime Hours</label>
+        <input type="number"
+               id="otHours"
+               value="0"
+               step="0.01">
+
+        <label>Total Hours Worked</label>
+        <input type="number"
+               id="totalHoursWorked"
+               value="0"
+               step="0.01">
+    </section>
+
+    <!-- ADDITIONAL EARNINGS -->
+    <section>
+        <h2>Additional Earnings</h2>
+
+        <label>Allowances</label>
+        <input type="number"
+               id="allowances"
+               value="0">
+
+        <label>Bonuses</label>
+        <input type="number"
+               id="bonuses"
+               value="0">
+
+        <label>Incentives</label>
+        <input type="number"
+               id="incentives"
+               value="0">
+
+        <label>Holiday Pay</label>
+        <input type="number"
+               id="holidayPay"
+               value="0">
+
+        <label>Night Differential</label>
+        <input type="number"
+               id="nightDifferential"
+               value="0">
+    </section>
+
+    <!-- DEDUCTIONS -->
+    <section>
+        <h2>Deductions</h2>
+
+        <label>SSS</label>
+        <input type="number"
+               id="sss"
+               value="0">
+
+        <label>PhilHealth</label>
+        <input type="number"
+               id="philhealth"
+               value="0">
+
+        <label>Pag-IBIG</label>
+        <input type="number"
+               id="pagibig"
+               value="0">
+
+        <label>Withholding Tax</label>
+        <input type="number"
+               id="tax"
+               value="0">
+
+        <label>Cash Advance</label>
+        <input type="number"
+               id="cashAdvance"
+               value="0">
+
+        <label>Loans</label>
+        <input type="number"
+               id="loans"
+               value="0">
+
+        <label>Other Deductions</label>
+        <input type="number"
+               id="otherDeductions"
+               value="0">
+    </section>
+
+    <!-- BREAKDOWN -->
+    <section>
+        <h2>Salary Breakdown</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Regular Pay</h3>
+                <p id="regularPay">₱0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>OT Pay</h3>
+                <p id="otPay">₱0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Gross Pay</h3>
+                <p id="grossPay">₱0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Deductions</h3>
+                <p id="totalDeductions">₱0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Net Pay</h3>
+                <p id="netPay">₱0.00</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section>
+
+        <button id="calculateBtn">
+            Calculate Salary
+        </button>
+
+        <button id="saveSettingsBtn">
+            Save Settings
+        </button>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h4>@Steven Techo</h4>
+    <p>PAL V8.3 Salary Estimator</p>
+</footer>
+
+<script src="SalaryEstimator.js"></script>
+
+</body>
+</html>

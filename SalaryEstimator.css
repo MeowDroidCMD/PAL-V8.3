@@ -1,0 +1,299 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0f14;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(
+        90deg,
+        #001f3d,
+        #0066cc
+    );
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =========================
+   NAVIGATION BUTTONS
+========================= */
+
+.nav-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.nav-buttons button {
+    width: auto;
+    padding: 10px 20px;
+}
+
+.nav-buttons .active {
+    background: #00c2ff;
+    color: black;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    background: #161b22;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #202938;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h2 {
+    margin-top: 0;
+    color: #00c2ff;
+    border-bottom: 1px solid #263244;
+    padding-bottom: 8px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #d5d5d5;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #00bfff;
+    background: #0e141b;
+    color: white;
+    margin-bottom: 8px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 6px rgba(0, 191, 255, 0.5);
+}
+
+/* =========================
+   RADIO BUTTONS
+========================= */
+
+input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+/* =========================
+   NOTE TEXT
+========================= */
+
+.note {
+    color: #bdbdbd;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #00bfff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #0095cc;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+    gap: 15px;
+}
+
+.card {
+    background: #0e141b;
+    border: 1px solid #00bfff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.card p {
+    font-size: 22px;
+    color: #00c2ff;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* =========================
+   BREAKDOWN HIGHLIGHTS
+========================= */
+
+#grossPay {
+    color: #00ff99;
+}
+
+#netPay {
+    color: #00ff66;
+    font-size: 28px;
+}
+
+#totalDeductions {
+    color: #ff6b6b;
+}
+
+/* =========================
+   EMPLOYEE SELECT
+========================= */
+
+#employeeSelectSalary {
+    font-weight: bold;
+}
+
+/* =========================
+   ATTENDANCE DATA
+========================= */
+
+#daysRendered,
+#otHours,
+#totalHoursWorked {
+    background: #091018;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    color: #00c2ff;
+    background: #0e141b;
+    border-top: 1px solid #00bfff;
+}
+
+.footer h4 {
+    margin: 5px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0e141b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00bfff;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00d4ff;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 10px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+    }
+
+    .nav-buttons button {
+        width: 100%;
+    }
+
+    .card p {
+        font-size: 20px;
+    }
+
+    #netPay {
+        font-size: 24px;
+    }
+}

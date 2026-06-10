@@ -1,0 +1,659 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b0f14;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(90deg, #001f3d, #0066cc);
+}
+
+header p {
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* MAIN LAYOUT */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #161b22;
+    border: 1px solid #00bfff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 22px;
+    color: #00c2ff;
+    margin: 5px 0;
+}
+
+.card small {
+    display: block;
+    margin-top: 5px;
+    color: #cccccc;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+section {
+    background: #161b22;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+/* INPUTS */
+input,
+select,
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: none;
+    box-sizing: border-box;
+}
+
+input,
+select {
+    background: #0e141b;
+    color: white;
+    border: 1px solid #00bfff;
+}
+
+button {
+    background: #00bfff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 40px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #0095cc;
+}
+
+/* LOG ITEMS */
+li {
+    background: #0e141b;
+    padding: 12px;
+    margin: 8px 0;
+    border-left: 4px solid #00bfff;
+    border-radius: 6px;
+    list-style: none;
+}
+
+li button {
+    width: auto;
+    margin-right: 5px;
+    padding: 6px 10px;
+}
+
+/* =========================
+   CALENDAR LEGEND
+========================= */
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.calendar-legend div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.legend-box.present {
+    background: skyblue;
+}
+
+.legend-box.late {
+    background: yellow;
+}
+
+.legend-box.absent {
+    background: red;
+}
+
+.legend-box.overtime-legend {
+    background: #222;
+    border: 2px solid #b84cff;
+}
+
+/* =========================
+   CALENDAR
+========================= */
+#charts {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day {
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: bold;
+    background: #222;
+    font-size: 12px;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.calendar-day:hover {
+    transform: scale(1.03);
+}
+
+/* STATUS COLORS */
+.present {
+    background: skyblue;
+    color: black;
+}
+
+.late {
+    background: yellow;
+    color: black;
+}
+
+.absent {
+    background: red;
+    color: white;
+}
+
+/* NEW: OVERTIME BORDER */
+.overtime-day {
+    border: 2px solid #b84cff !important;
+}
+
+/* =========================
+   MODAL
+========================= */
+#editModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+#editModal .modal-box {
+    background: #161b22;
+    padding: 20px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-box {
+    background: #161b22;
+    padding: 20px;
+    border-radius: 10px;
+    width: 320px;
+}
+
+/* CALENDAR HEADER BUTTONS */
+#charts button {
+    width: auto;
+    padding: 5px 10px;
+    margin: 0 5px;
+    background: #00bfff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#charts button:hover {
+    background: #0095cc;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    color: #00c2ff;
+    background: #0e141b;
+    border-top: 1px solid #00bfff;
+}
+
+.footer h4 {
+    margin: 5px;
+    font-weight: bold;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #charts {
+        grid-template-columns: repeat(7, 1fr);
+        font-size: 10px;
+    }
+
+    .calendar-day {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .calendar-legend {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+.login-container {
+
+    max-width: 400px;
+
+    margin: 80px auto;
+
+    background: #161b22;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+#loginMessage {
+
+    color: red;
+
+    margin-top: 10px;
+}
+
+#loadingScreen {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #0b0f14;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+
+    font-size: 24px;
+}
+.logo {
+
+    max-width: 180px;
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto 20px auto;
+}
+/* LOGIN PAGE ONLY */
+
+.login-page {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #003366,
+        #0055aa
+    );
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.login-wrapper {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.login-card {
+
+    background: white;
+
+    width: 420px;
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    box-shadow:
+    0 15px 40px rgba(
+        0,0,0,0.2
+    );
+
+    text-align: center;
+}
+
+.logo {
+
+    max-width: 220px;
+
+    width: 100%;
+
+    height: auto;
+
+    margin-bottom: 20px;
+}
+
+h1 {
+
+    margin: 0;
+
+    color: #003366;
+}
+
+.subtitle {
+
+    color: #666;
+
+    margin-bottom: 30px;
+}
+
+.input-group {
+
+    text-align: left;
+
+    margin-bottom: 18px;
+}
+
+.input-group label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.input-group input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+}
+
+.login-btn {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #003366;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+
+    background: #0055aa;
+}
+
+.security-note {
+
+    margin-top: 20px;
+
+    color: #008000;
+
+    font-size: 13px;
+}
+
+/* Loading Screen */
+
+#loadingScreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        0.95
+    );
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.loading-box {
+
+    text-align: center;
+}
+
+.loading-logo {
+
+    width: 180px;
+
+    margin-bottom: 20px;
+}
+
+.loader {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 5px solid #ddd;
+
+    border-top: 5px solid #003366;
+
+    border-radius: 50%;
+
+    margin: auto;
+
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* =================================
+   PAL V8.3 PROFESSIONAL LAYOUT
+================================= */
+
+main {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+header {
+
+    border-radius: 0 0 15px 15px;
+}
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px,1fr));
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.card {
+
+    min-height: 120px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition: 0.2s;
+}
+
+.card:hover {
+
+    transform:
+        translateY(-3px);
+}
+
+#currentUserSection {
+
+    border-left:
+        4px solid #00bfff;
+}
+
+#employeeSection {
+
+    border-left:
+        4px solid #ff9800;
+}
+
+#attendanceList {
+
+    max-height: 600px;
+
+    overflow-y: auto;
+}
+
+#attendanceList li {
+
+    transition: 0.2s;
+}
+
+#attendanceList li:hover {
+
+    transform:
+        translateX(4px);
+}
+
+.footer {
+
+    max-width: 1400px;
+
+    margin: auto;
+}
+.attendance-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 12px;
+}
+
+.attendance-grid button {
+
+    grid-column:
+        span 2;
+}
