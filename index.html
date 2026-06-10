@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAL V8.3 Personal Attendance System</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="starfield.css">
+</head>
+
+<body>
+    <div class="container">
+
+    <div id="stars"></div>
+
+    <div id="stars2"></div>
+
+    <div id="stars3"></div>
+
+</div>
+<div class="app-container">
+<header class="topbar">
+
+    <div>
+
+        <h1>PAL V8.3</h1>
+
+        <p>
+            Personal Attendance & Logging System
+        </p>
+
+    </div>
+
+    <div class="topbar-buttons">
+
+        <button
+            onclick="window.location.href='SalaryEstimator.html'">
+
+            Salary Estimator
+
+        </button>
+
+        <button onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- EMPLOYEE -->
+     <section id="currentUserSection">
+
+    <h2>Current Session</h2>
+
+    <p id="currentUserInfo">
+        Loading...
+    </p>
+
+</section>
+
+    <section id="employeeSection">
+
+    <h2>Employees</h2>
+
+    <input id="empId" placeholder="Employee ID">
+    <input id="empName" placeholder="Employee Name">
+
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="deleteEmployee()">Delete Employee</button>
+
+    <select id="employeeSelect"></select>
+
+</section>
+
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Present</h3>
+            <p id="totalPresent">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Absent</h3>
+            <p id="totalAbsent">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Late</h3>
+            <p id="totalLate">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Rate</h3>
+            <p id="attendanceRate">0%</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Hours</h3>
+            <p id="totalHours">0</p>
+        </div>
+
+        <!-- NEW -->
+        <div class="card">
+            <h3>OT This Month</h3>
+            <p id="totalOvertime">0 hrs</p>
+        </div>
+
+        <!-- NEW -->
+        <div class="card">
+            <h3>Highest OT Day</h3>
+            <p id="highestOTDay">None</p>
+            <small id="highestOTHours">0 hrs</small>
+        </div>
+
+    </section>
+
+
+    <!-- ATTENDANCE FORM -->
+<div class="attendance-layout">
+
+    <section class="attendance-panel">
+
+        <h2>Attendance Entry</h2>
+
+    <form
+        id="attendanceForm"
+        class="attendance-grid">
+
+        <input
+            type="date"
+            id="date"
+            required>
+
+        <select id="status">
+            <option>Present</option>
+            <option>Absent</option>
+            <option>Late</option>
+        </select>
+
+        <select id="shift">
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+            <option>Regular</option>
+        </select>
+
+        <input
+            type="time"
+            id="timeIn"
+            required>
+
+        <input
+            type="time"
+            id="timeOut">
+
+        <button type="submit">
+            Save Attendance
+        </button>
+
+    </form>
+
+    </section>
+
+    <section class="logs-panel">
+
+        <h2>Attendance Logs</h2>
+
+        <input
+            id="searchInput"
+            placeholder="Search logs...">
+
+        <ul id="attendanceList"></ul>
+
+    </section>
+
+</div>
+
+
+    <!-- CALENDAR -->
+    <section>
+
+        <h2>Calendar</h2>
+
+        <div class="calendar-legend">
+
+            <div>
+                <span class="legend-box present"></span>
+                Present
+            </div>
+
+            <div>
+                <span class="legend-box late"></span>
+                Late
+            </div>
+
+            <div>
+                <span class="legend-box absent"></span>
+                Absent
+            </div>
+
+            <div>
+                <span class="legend-box overtime-legend"></span>
+                Overtime Day
+            </div>
+
+        </div>
+
+        <div id="charts"></div>
+
+    </section>
+
+    
+
+</main>
+
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+
+    <div class="modal-box">
+
+        <h3>Edit Record</h3>
+
+        <input type="date" id="editDate">
+
+        <select id="editStatus">
+
+            <option>Present</option>
+            <option>Absent</option>
+            <option>Late</option>
+
+        </select>
+
+        <select id="editShift">
+
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+            <option>Regular</option>
+
+        </select>
+
+        <input type="time" id="editTimeIn">
+
+        <input type="time" id="editTimeOut">
+
+
+        <button onclick="saveEdit()">
+            Save Changes
+        </button>
+
+        <button onclick="closeModal()">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer class="footer">
+
+    <h4>@Steven Techo</h4>
+
+    <p>
+        Personal Attendance System V8.3
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+<script>
+console.log("INLINE SCRIPT WORKS");
+</script>
+</div>
+</body>
+</html>
